@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options Chain Analytics Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #17202a;
+      --muted: #637083;
+      --line: #dfe4ea;
+      --green: #24966d;
+      --red: #c94c4c;
+      --blue: #2f6f9f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    header {
+      padding: 28px 32px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      font-weight: 720;
+      letter-spacing: 0;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    main {
+      width: min(1440px, calc(100% - 32px));
+      margin: 20px auto 48px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .metric-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      min-height: 98px;
+    }
+    .metric-card span,
+    .metric-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .metric-card strong {
+      display: block;
+      margin: 8px 0 4px;
+      font-size: 26px;
+      line-height: 1.15;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    section h2 {
+      margin: 2px 0 12px;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+    .data-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+    }
+    .data-table th,
+    .data-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .data-table th {
+      color: var(--muted);
+      font-weight: 650;
+      background: #fbfcfd;
+    }
+    .data-table td:first-child,
+    .data-table th:first-child {
+      text-align: left;
+    }
+    .empty {
+      color: var(--muted);
+    }
+    @media (max-width: 980px) {
+      .metrics,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 22px 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Options Chain Analytics Dashboard</h1>
+    <p>BANKNIFTY | Expiry 2026-01-08 | Snapshot 2026-01-08 14:15</p>
+  </header>
+  <main>
+    <div class="metrics">
+    <div class="metric-card">
+        <span>Spot</span>
+        <strong>49,170.33</strong>
+        <small>BANKNIFTY latest snapshot</small>
+    </div>
+    
+    <div class="metric-card">
+        <span>PCR OI</span>
+        <strong>0.96</strong>
+        <small>Neutral</small>
+    </div>
+    
+    <div class="metric-card">
+        <span>Average IV</span>
+        <strong>18.62%</strong>
+        <small>Rank 91.4</small>
+    </div>
+    
+    <div class="metric-card">
+        <span>IV Percentile</span>
+        <strong>59.4%</strong>
+        <small>Historical snapshots</small>
+    </div>
+    
+    <div class="metric-card">
+        <span>Max Pain</span>
+        <strong>49,200</strong>
+        <small>Lowest writer payout</small>
+    </div>
+    
+    <div class="metric-card">
+        <span>Expected Move</span>
+        <strong>+/- 428</strong>
+        <small>One IV move</small>
+    </div>
+    
+    <div class="metric-card">
+        <span>Call Writing</span>
+        <strong>50,000</strong>
+        <small>Highest call OI addition</small>
+    </div>
+    
+    <div class="metric-card">
+        <span>Put Writing</span>
+        <strong>50,400</strong>
+        <small>Highest put OI addition</small>
+    </div>
+    </div>
+    <div class="grid">
+      <section><div style="height:420px; width:100%;">                            <div id="eecfb50f-56e1-44d8-ac6d-442c857920b5" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("eecfb50f-56e1-44d8-ac6d-442c857920b5")) {                    Plotly.newPlot(                        "eecfb50f-56e1-44d8-ac6d-442c857920b5",                        [{"alignmentgroup":"True","hovertemplate":"Type=CE\u003cbr\u003eStrike=%{x}\u003cbr\u003eOpen Interest=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"CE","marker":{"color":"#c94c4c","pattern":{"shape":""}},"name":"CE","offsetgroup":"CE","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"f8","bdata":"AAAAAABw50AAAAAAgHznQAAAAAAAiedAAAAAAICV50AAAAAAAKLnQAAAAACArudAAAAAAAC750AAAAAAgMfnQAAAAAAA1OdAAAAAAIDg50AAAAAAAO3nQAAAAACA+edAAAAAAAAG6EAAAAAAgBLoQAAAAAAAH+hAAAAAAIAr6EAAAAAAADjoQAAAAACAROhAAAAAAABR6EAAAAAAgF3oQAAAAAAAauhAAAAAAIB26EAAAAAAAIPoQAAAAACAj+hAAAAAAACc6EA="},"xaxis":"x","y":{"dtype":"i4","bdata":"mT8BAHfdAAA2ZwEAxTcBADTvAQARPwIAF0kCAEWgAgBZ1gIAOCgDAOy1AwCTBQQAvN8EAMJWBADrSwQAoBEEAOi\u002fAwDB+AMACvsDANamAwDrOgMAkBUDAHIpAwCmPAMAPewCAA=="},"yaxis":"y","type":"bar"},{"alignmentgroup":"True","hovertemplate":"Type=PE\u003cbr\u003eStrike=%{x}\u003cbr\u003eOpen Interest=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"PE","marker":{"color":"#24966d","pattern":{"shape":""}},"name":"PE","offsetgroup":"PE","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"f8","bdata":"AAAAAABw50AAAAAAgHznQAAAAAAAiedAAAAAAICV50AAAAAAAKLnQAAAAACArudAAAAAAAC750AAAAAAgMfnQAAAAAAA1OdAAAAAAIDg50AAAAAAAO3nQAAAAACA+edAAAAAAAAG6EAAAAAAgBLoQAAAAAAAH+hAAAAAAIAr6EAAAAAAADjoQAAAAACAROhAAAAAAABR6EAAAAAAgF3oQAAAAAAAauhAAAAAAIB26EAAAAAAAIPoQAAAAACAj+hAAAAAAACc6EA="},"xaxis":"x","y":{"dtype":"i4","bdata":"cNcCAM+aAgCYPgMAgzcDACGLAwDwhAMAiecDAAejAwC09AMAHR4EAMwjBADXaAQAY0wEAEaPAwCmoAMARvkCAPE+AgA5agIAciACAE8gAgBFzQEA\u002fyIBAMZ6AQCmKgEA+jABAA=="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Strike"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Open Interest"}},"legend":{"title":{"text":""},"tracegroupgap":0},"title":{"text":"Strike-wise Open Interest"},"barmode":"group","height":420},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></section>
+      <section><div style="height:420px; width:100%;">                            <div id="dbb4b13a-c307-4e58-b341-4e486c51db06" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("dbb4b13a-c307-4e58-b341-4e486c51db06")) {                    Plotly.newPlot(                        "dbb4b13a-c307-4e58-b341-4e486c51db06",                        [{"alignmentgroup":"True","hovertemplate":"Type=CE\u003cbr\u003eStrike=%{x}\u003cbr\u003eChange in OI=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"CE","marker":{"color":"#c94c4c","pattern":{"shape":""}},"name":"CE","offsetgroup":"CE","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"f8","bdata":"AAAAAABw50AAAAAAgHznQAAAAAAAiedAAAAAAICV50AAAAAAAKLnQAAAAACArudAAAAAAAC750AAAAAAgMfnQAAAAAAA1OdAAAAAAIDg50AAAAAAAO3nQAAAAACA+edAAAAAAAAG6EAAAAAAgBLoQAAAAAAAH+hAAAAAAIAr6EAAAAAAADjoQAAAAACAROhAAAAAAABR6EAAAAAAgF3oQAAAAAAAauhAAAAAAIB26EAAAAAAAIPoQAAAAACAj+hAAAAAAACc6EA="},"xaxis":"x","y":{"dtype":"i4","bdata":"iFwAAI+S\u002f\u002f9jGwAA1Gz\u002f\u002f6Y+AABWRAAAJycAALUMAADQRAAAoqX\u002f\u002f0gUAAC88f\u002f\u002fFBkAADwTAABdGQAAgEb\u002f\u002f8qk\u002f\u002f\u002fOvP\u002f\u002fomcAAMV0AAAVfwAAzbP\u002f\u002fzzQ\u002f\u002f9EZAAA60kAAA=="},"yaxis":"y","type":"bar"},{"alignmentgroup":"True","hovertemplate":"Type=PE\u003cbr\u003eStrike=%{x}\u003cbr\u003eChange in OI=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"PE","marker":{"color":"#24966d","pattern":{"shape":""}},"name":"PE","offsetgroup":"PE","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"f8","bdata":"AAAAAABw50AAAAAAgHznQAAAAAAAiedAAAAAAICV50AAAAAAAKLnQAAAAACArudAAAAAAAC750AAAAAAgMfnQAAAAAAA1OdAAAAAAIDg50AAAAAAAO3nQAAAAACA+edAAAAAAAAG6EAAAAAAgBLoQAAAAAAAH+hAAAAAAIAr6EAAAAAAADjoQAAAAACAROhAAAAAAABR6EAAAAAAgF3oQAAAAAAAauhAAAAAAIB26EAAAAAAAIPoQAAAAACAj+hAAAAAAACc6EA="},"xaxis":"x","y":{"dtype":"i4","bdata":"aAEAADdX\u002f\u002f98IAAAbDUAAGb\u002f\u002f\u002f+Wwf\u002f\u002f3dz\u002f\u002f0le\u002f\u002f8PzP\u002f\u002fXMD\u002f\u002fx3s\u002f\u002f+DIwAAGUAAACTF\u002f\u002f8PbQAATFUAAFPU\u002f\u002f8cPwAAJyEAAEc8AADeXAAA8cz\u002f\u002f8RUAADT1v\u002f\u002fkL4AAA=="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Strike"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Change in OI"}},"legend":{"title":{"text":""},"tracegroupgap":0},"title":{"text":"Strike-wise OI Change"},"barmode":"group","height":420},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></section>
+      <section><div style="height:420px; width:100%;">                            <div id="19d62be4-757a-4c03-8d3f-81f94d849b66" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("19d62be4-757a-4c03-8d3f-81f94d849b66")) {                    Plotly.newPlot(                        "19d62be4-757a-4c03-8d3f-81f94d849b66",                        [{"hovertemplate":"Type=CE\u003cbr\u003eStrike=%{x}\u003cbr\u003eIV %=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"CE","line":{"color":"#c94c4c","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"CE","orientation":"v","showlegend":true,"x":{"dtype":"f8","bdata":"AAAAAABw50AAAAAAgHznQAAAAAAAiedAAAAAAICV50AAAAAAAKLnQAAAAACArudAAAAAAAC750AAAAAAgMfnQAAAAAAA1OdAAAAAAIDg50AAAAAAAO3nQAAAAACA+edAAAAAAAAG6EAAAAAAgBLoQAAAAAAAH+hAAAAAAIAr6EAAAAAAADjoQAAAAACAROhAAAAAAABR6EAAAAAAgF3oQAAAAAAAauhAAAAAAIB26EAAAAAAAIPoQAAAAACAj+hAAAAAAACc6EA="},"xaxis":"x","y":{"dtype":"f8","bdata":"j8L1KFwPNUBSuB6F6xE0QHsUrkfh+jNAKVyPwvXoM0AfhetRuJ4zQAAAAAAAADNAzczMzMxMMkBxPQrXo\u002fAxQNejcD0K1zBA16NwPQoXMUB7FK5H4TowQIXrUbgeBTBAexSuR+E6MEBSuB6F69EwQI\u002fC9ShcjzBA9ihcj8J1MUApXI\u002fC9agxQDMzMzMzczJASOF6FK7HMkAK16NwPUozQJqZmZmZWTNAH4XrUbgeNEDNzMzMzEw0QMP1KFyPwjRAzczMzMyMNUA="},"yaxis":"y","type":"scatter"},{"hovertemplate":"Type=PE\u003cbr\u003eStrike=%{x}\u003cbr\u003eIV %=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"PE","line":{"color":"#24966d","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"PE","orientation":"v","showlegend":true,"x":{"dtype":"f8","bdata":"AAAAAABw50AAAAAAgHznQAAAAAAAiedAAAAAAICV50AAAAAAAKLnQAAAAACArudAAAAAAAC750AAAAAAgMfnQAAAAAAA1OdAAAAAAIDg50AAAAAAAO3nQAAAAACA+edAAAAAAAAG6EAAAAAAgBLoQAAAAAAAH+hAAAAAAIAr6EAAAAAAADjoQAAAAACAROhAAAAAAABR6EAAAAAAgF3oQAAAAAAAauhAAAAAAIB26EAAAAAAAIPoQAAAAACAj+hAAAAAAACc6EA="},"xaxis":"x","y":{"dtype":"f8","bdata":"j8L1KFwPNUBSuB6F6xE0QHsUrkfh+jNAKVyPwvXoM0AfhetRuJ4zQAAAAAAAADNAzczMzMxMMkBxPQrXo\u002fAxQNejcD0K1zBA16NwPQoXMUB7FK5H4TowQIXrUbgeBTBAexSuR+E6MEBSuB6F69EwQI\u002fC9ShcjzBA9ihcj8J1MUApXI\u002fC9agxQDMzMzMzczJASOF6FK7HMkAK16NwPUozQJqZmZmZWTNAH4XrUbgeNEDNzMzMzEw0QMP1KFyPwjRAzczMzMyMNUA="},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Strike"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"IV %"}},"legend":{"title":{"text":""},"tracegroupgap":0},"title":{"text":"IV Smile"},"height":420},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></section>
+      <section><div style="height:420px; width:100%;">                            <div id="26700e14-ae09-4387-ae1c-df3d5237e18d" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("26700e14-ae09-4387-ae1c-df3d5237e18d")) {                    Plotly.newPlot(                        "26700e14-ae09-4387-ae1c-df3d5237e18d",                        [{"hovertemplate":"Type=CE\u003cbr\u003eStrike=%{x}\u003cbr\u003eDelta=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"CE","line":{"color":"#c94c4c","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"CE","orientation":"v","showlegend":true,"x":{"dtype":"f8","bdata":"AAAAAABw50AAAAAAgHznQAAAAAAAiedAAAAAAICV50AAAAAAAKLnQAAAAACArudAAAAAAAC750AAAAAAgMfnQAAAAAAA1OdAAAAAAIDg50AAAAAAAO3nQAAAAACA+edAAAAAAAAG6EAAAAAAgBLoQAAAAAAAH+hAAAAAAIAr6EAAAAAAADjoQAAAAACAROhAAAAAAABR6EAAAAAAgF3oQAAAAAAAauhAAAAAAIB26EAAAAAAAIPoQAAAAACAj+hAAAAAAACc6EA="},"xaxis":"x","y":{"dtype":"f8","bdata":"ikpxrB2Q7z8K1XsVvnPvP7TPhHh2I+8\u002fPJr0hsyt7j9LFffPoxnuP7NWNVFDbu0\u002fFtaWXI+R7D9Hf5f5qkfrP9J8XzJL9ek\u002fgqiXEv6m5z9q9w0qJl7lP\u002fABlHXkfOI\u002fbAjEIMHU3j84ikdl9hPZPw\u002fsHR\u002fTddM\u002fDgQoxeivzj9qLEkeOvnGP0zhzy6cwME\u002fSH9PD5MOuj\u002fQ\u002fLHewFGzP0C5Mf3PbKo\u002f+KPH5746pD9Q+FoMkoybP6BFdQm3wZM\u002fINqQVvPZjj8="},"yaxis":"y","type":"scatter"},{"hovertemplate":"Type=PE\u003cbr\u003eStrike=%{x}\u003cbr\u003eDelta=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"PE","line":{"color":"#24966d","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"PE","orientation":"v","showlegend":true,"x":{"dtype":"f8","bdata":"AAAAAABw50AAAAAAgHznQAAAAAAAiedAAAAAAICV50AAAAAAAKLnQAAAAACArudAAAAAAAC750AAAAAAgMfnQAAAAAAA1OdAAAAAAIDg50AAAAAAAO3nQAAAAACA+edAAAAAAAAG6EAAAAAAgBLoQAAAAAAAH+hAAAAAAIAr6EAAAAAAADjoQAAAAACAROhAAAAAAABR6EAAAAAAgF3oQAAAAAAAauhAAAAAAIB26EAAAAAAAIPoQAAAAACAj+hAAAAAAACc6EA="},"xaxis":"x","y":{"dtype":"f8","bdata":"gF2t45T4i7\u002fAXoVQPYiRv4AJZu8wkZu\u002fQFy2kDcjpb9Qq44Aw2Wuv2hKVXbljbS\u002fUE9JG4Vzu7\u002fkAqIZVOHCv7gMgjbTKsi\u002f\u002fK7Q2gOy0L8sEeSrs0PVvyD81xQ3Btu\u002fyvudb5+V4L\u002fkOlzNBHbjv\u002fgJcXAWRea\u002f\u002fP61zgVU6L\u002fmtG14sUHqv60HTPTYj+u\u002fFxAWni2+7L9mwCnkx5Xtv2zkLAAzWe6\u002fwIWDEVS87r8+KJ1vmyPvv9NVtEfyYe+\u002fmLylMpiE778="},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Strike"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Delta"}},"legend":{"title":{"text":""},"tracegroupgap":0},"title":{"text":"Delta by Strike"},"height":420},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></section>
+      <section><div style="height:360px; width:100%;">                            <div id="6cb4e158-86e3-4ff8-bd98-ae4d2dcd0965" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("6cb4e158-86e3-4ff8-bd98-ae4d2dcd0965")) {                    Plotly.newPlot(                        "6cb4e158-86e3-4ff8-bd98-ae4d2dcd0965",                        [{"hovertemplate":"Time=%{x}\u003cbr\u003ePCR OI=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","line":{"color":"#636efa","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"","orientation":"v","showlegend":false,"x":["2026-01-05T09:15:00.000000","2026-01-05T10:30:00.000000","2026-01-05T11:45:00.000000","2026-01-05T13:00:00.000000","2026-01-05T14:15:00.000000","2026-01-05T15:25:00.000000","2026-01-06T09:15:00.000000","2026-01-06T10:30:00.000000","2026-01-06T11:45:00.000000","2026-01-06T13:00:00.000000","2026-01-06T14:15:00.000000","2026-01-06T15:25:00.000000","2026-01-07T09:15:00.000000","2026-01-07T10:30:00.000000","2026-01-07T11:45:00.000000","2026-01-07T13:00:00.000000","2026-01-07T14:15:00.000000","2026-01-07T15:25:00.000000","2026-01-08T09:15:00.000000","2026-01-08T10:30:00.000000","2026-01-08T11:45:00.000000","2026-01-08T13:00:00.000000","2026-01-08T14:15:00.000000"],"xaxis":"x","y":{"dtype":"f8","bdata":"mnQWb6Kj7z8OSrx69FjwP5wfZP3Fiu8\u002fZVWl3IUn7z9XpeO3p+\u002fuP\u002fm62fEG8u8\u002fYoygaItJ7z+46Vg6pLLwP19Nup\u002f82+8\u002fbt2deLpL7z9lLfpE5Z\u002fuPwja7\u002f2Mde8\u002fwTdi\u002fb4c7z\u002fOXhvVlBzwP8KjA+ptDvA\u002fBTTa+77g7z9j2ZU7l2HwP0JNnr2hPu8\u002fjKP4ynu37z8x6aZ8hATwPyWn2GO1A+8\u002fTrjhEc5G8D9YDtfjlc7uPw=="},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Time"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"PCR OI"}},"legend":{"tracegroupgap":0},"title":{"text":"PCR Trend"},"height":360},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></section>
+      <section>
+        <h2>Support Zones</h2>
+        <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>strike</th>
+      <th>open_interest</th>
+      <th>change_in_oi</th>
+      <th>volume</th>
+      <th>implied_volatility</th>
+      <th>score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>49200.0</td>
+      <td>281699</td>
+      <td>16409</td>
+      <td>24817</td>
+      <td>16.23</td>
+      <td>314517</td>
+    </tr>
+    <tr>
+      <td>49100.0</td>
+      <td>288983</td>
+      <td>9091</td>
+      <td>13447</td>
+      <td>16.02</td>
+      <td>307165</td>
+    </tr>
+    <tr>
+      <td>49400.0</td>
+      <td>237734</td>
+      <td>27919</td>
+      <td>33518</td>
+      <td>16.56</td>
+      <td>293572</td>
+    </tr>
+    <tr>
+      <td>49000.0</td>
+      <td>271308</td>
+      <td>-5091</td>
+      <td>6601</td>
+      <td>16.23</td>
+      <td>271308</td>
+    </tr>
+    <tr>
+      <td>48900.0</td>
+      <td>269853</td>
+      <td>-16292</td>
+      <td>23246</td>
+      <td>17.09</td>
+      <td>269853</td>
+    </tr>
+  </tbody>
+</table>
+        <h2>Resistance Zones</h2>
+        <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>strike</th>
+      <th>open_interest</th>
+      <th>change_in_oi</th>
+      <th>volume</th>
+      <th>implied_volatility</th>
+      <th>score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>49200.0</td>
+      <td>319420</td>
+      <td>6420</td>
+      <td>9640</td>
+      <td>16.23</td>
+      <td>332260</td>
+    </tr>
+    <tr>
+      <td>49800.0</td>
+      <td>260874</td>
+      <td>26530</td>
+      <td>35354</td>
+      <td>18.78</td>
+      <td>313934</td>
+    </tr>
+    <tr>
+      <td>49900.0</td>
+      <td>239318</td>
+      <td>29893</td>
+      <td>25933</td>
+      <td>19.29</td>
+      <td>299104</td>
+    </tr>
+    <tr>
+      <td>49400.0</td>
+      <td>281579</td>
+      <td>6493</td>
+      <td>10407</td>
+      <td>16.56</td>
+      <td>294565</td>
+    </tr>
+    <tr>
+      <td>49300.0</td>
+      <td>284354</td>
+      <td>4924</td>
+      <td>10291</td>
+      <td>16.82</td>
+      <td>294202</td>
+    </tr>
+  </tbody>
+</table>
+      </section>
+    </div>
+    <section>
+      <h2>Strike Matrix</h2>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>strike</th>
+      <th>CE_open_interest</th>
+      <th>PE_open_interest</th>
+      <th>CE_change_in_oi</th>
+      <th>PE_change_in_oi</th>
+      <th>CE_volume</th>
+      <th>PE_volume</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>48000.0</td>
+      <td>81817.0</td>
+      <td>186224.0</td>
+      <td>23688.0</td>
+      <td>360.0</td>
+      <td>27384.0</td>
+      <td>3677.0</td>
+    </tr>
+    <tr>
+      <td>48100.0</td>
+      <td>56695.0</td>
+      <td>170703.0</td>
+      <td>-28017.0</td>
+      <td>-43209.0</td>
+      <td>20334.0</td>
+      <td>38764.0</td>
+    </tr>
+    <tr>
+      <td>48200.0</td>
+      <td>91958.0</td>
+      <td>212632.0</td>
+      <td>7011.0</td>
+      <td>8316.0</td>
+      <td>12347.0</td>
+      <td>12266.0</td>
+    </tr>
+    <tr>
+      <td>48300.0</td>
+      <td>79813.0</td>
+      <td>210819.0</td>
+      <td>-37676.0</td>
+      <td>13676.0</td>
+      <td>50101.0</td>
+      <td>17328.0</td>
+    </tr>
+    <tr>
+      <td>48400.0</td>
+      <td>126772.0</td>
+      <td>232225.0</td>
+      <td>16038.0</td>
+      <td>-154.0</td>
+      <td>23277.0</td>
+      <td>7922.0</td>
+    </tr>
+    <tr>
+      <td>48500.0</td>
+      <td>147217.0</td>
+      <td>230640.0</td>
+      <td>17494.0</td>
+      <td>-15978.0</td>
+      <td>27938.0</td>
+      <td>15566.0</td>
+    </tr>
+    <tr>
+      <td>48600.0</td>
+      <td>149783.0</td>
+      <td>255881.0</td>
+      <td>10023.0</td>
+      <td>-8995.0</td>
+      <td>11477.0</td>
+      <td>15729.0</td>
+    </tr>
+    <tr>
+      <td>48700.0</td>
+      <td>172101.0</td>
+      <td>238343.0</td>
+      <td>3253.0</td>
+      <td>-41399.0</td>
+      <td>9353.0</td>
+      <td>35047.0</td>
+    </tr>
+    <tr>
+      <td>48800.0</td>
+      <td>185945.0</td>
+      <td>259252.0</td>
+      <td>17616.0</td>
+      <td>-13297.0</td>
+      <td>16703.0</td>
+      <td>14149.0</td>
+    </tr>
+    <tr>
+      <td>48900.0</td>
+      <td>206904.0</td>
+      <td>269853.0</td>
+      <td>-23134.0</td>
+      <td>-16292.0</td>
+      <td>22914.0</td>
+      <td>23246.0</td>
+    </tr>
+    <tr>
+      <td>49000.0</td>
+      <td>243180.0</td>
+      <td>271308.0</td>
+      <td>5192.0</td>
+      <td>-5091.0</td>
+      <td>7048.0</td>
+      <td>6601.0</td>
+    </tr>
+    <tr>
+      <td>49100.0</td>
+      <td>263571.0</td>
+      <td>288983.0</td>
+      <td>-3652.0</td>
+      <td>9091.0</td>
+      <td>6871.0</td>
+      <td>13447.0</td>
+    </tr>
+    <tr>
+      <td>49200.0</td>
+      <td>319420.0</td>
+      <td>281699.0</td>
+      <td>6420.0</td>
+      <td>16409.0</td>
+      <td>9640.0</td>
+      <td>24817.0</td>
+    </tr>
+    <tr>
+      <td>49300.0</td>
+      <td>284354.0</td>
+      <td>233286.0</td>
+      <td>4924.0</td>
+      <td>-15068.0</td>
+      <td>10291.0</td>
+      <td>15547.0</td>
+    </tr>
+    <tr>
+      <td>49400.0</td>
+      <td>281579.0</td>
+      <td>237734.0</td>
+      <td>6493.0</td>
+      <td>27919.0</td>
+      <td>10407.0</td>
+      <td>33518.0</td>
+    </tr>
+    <tr>
+      <td>49500.0</td>
+      <td>266656.0</td>
+      <td>194886.0</td>
+      <td>-47488.0</td>
+      <td>21836.0</td>
+      <td>44284.0</td>
+      <td>24732.0</td>
+    </tr>
+    <tr>
+      <td>49600.0</td>
+      <td>245736.0</td>
+      <td>147185.0</td>
+      <td>-23350.0</td>
+      <td>-11181.0</td>
+      <td>31172.0</td>
+      <td>15610.0</td>
+    </tr>
+    <tr>
+      <td>49700.0</td>
+      <td>260289.0</td>
+      <td>158265.0</td>
+      <td>-17202.0</td>
+      <td>16156.0</td>
+      <td>22235.0</td>
+      <td>14772.0</td>
+    </tr>
+    <tr>
+      <td>49800.0</td>
+      <td>260874.0</td>
+      <td>139378.0</td>
+      <td>26530.0</td>
+      <td>8487.0</td>
+      <td>35354.0</td>
+      <td>12173.0</td>
+    </tr>
+    <tr>
+      <td>49900.0</td>
+      <td>239318.0</td>
+      <td>139343.0</td>
+      <td>29893.0</td>
+      <td>15431.0</td>
+      <td>25933.0</td>
+      <td>21014.0</td>
+    </tr>
+    <tr>
+      <td>50000.0</td>
+      <td>211691.0</td>
+      <td>118085.0</td>
+      <td>32533.0</td>
+      <td>23774.0</td>
+      <td>26563.0</td>
+      <td>21006.0</td>
+    </tr>
+    <tr>
+      <td>50100.0</td>
+      <td>202128.0</td>
+      <td>74495.0</td>
+      <td>-19507.0</td>
+      <td>-13071.0</td>
+      <td>25425.0</td>
+      <td>18163.0</td>
+    </tr>
+    <tr>
+      <td>50200.0</td>
+      <td>207218.0</td>
+      <td>96966.0</td>
+      <td>-12228.0</td>
+      <td>21700.0</td>
+      <td>17075.0</td>
+      <td>23502.0</td>
+    </tr>
+    <tr>
+      <td>50300.0</td>
+      <td>212134.0</td>
+      <td>76454.0</td>
+      <td>25668.0</td>
+      <td>-10541.0</td>
+      <td>31411.0</td>
+      <td>16570.0</td>
+    </tr>
+    <tr>
+      <td>50400.0</td>
+      <td>191549.0</td>
+      <td>78074.0</td>
+      <td>18923.0</td>
+      <td>48784.0</td>
+      <td>13982.0</td>
+      <td>47940.0</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+    <section style="margin-top: 16px;">
+      <h2>Price vs OI Behavior</h2>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>strike</th>
+      <th>option_type</th>
+      <th>last_price</th>
+      <th>price_change</th>
+      <th>open_interest</th>
+      <th>oi_change_period</th>
+      <th>volume</th>
+      <th>behavior</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>48000.0</td>
+      <td>CE</td>
+      <td>1572.27</td>
+      <td>53.34</td>
+      <td>81817</td>
+      <td>23688.0</td>
+      <td>27384</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>48100.0</td>
+      <td>CE</td>
+      <td>1498.98</td>
+      <td>4.82</td>
+      <td>56695</td>
+      <td>-28017.0</td>
+      <td>20334</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>48200.0</td>
+      <td>CE</td>
+      <td>1389.63</td>
+      <td>66.27</td>
+      <td>91958</td>
+      <td>7011.0</td>
+      <td>12347</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>48300.0</td>
+      <td>CE</td>
+      <td>1378.69</td>
+      <td>122.90</td>
+      <td>79813</td>
+      <td>-37676.0</td>
+      <td>50101</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>48400.0</td>
+      <td>CE</td>
+      <td>1275.81</td>
+      <td>46.86</td>
+      <td>126772</td>
+      <td>16038.0</td>
+      <td>23277</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>48500.0</td>
+      <td>CE</td>
+      <td>1030.50</td>
+      <td>-86.03</td>
+      <td>147217</td>
+      <td>17494.0</td>
+      <td>27938</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>48600.0</td>
+      <td>CE</td>
+      <td>962.71</td>
+      <td>59.53</td>
+      <td>149783</td>
+      <td>10023.0</td>
+      <td>11477</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>48700.0</td>
+      <td>CE</td>
+      <td>944.20</td>
+      <td>26.15</td>
+      <td>172101</td>
+      <td>3253.0</td>
+      <td>9353</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>48800.0</td>
+      <td>CE</td>
+      <td>778.41</td>
+      <td>-60.39</td>
+      <td>185945</td>
+      <td>17616.0</td>
+      <td>16703</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>48900.0</td>
+      <td>CE</td>
+      <td>713.65</td>
+      <td>79.59</td>
+      <td>206904</td>
+      <td>-23134.0</td>
+      <td>22914</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>49000.0</td>
+      <td>CE</td>
+      <td>552.54</td>
+      <td>32.46</td>
+      <td>243180</td>
+      <td>5192.0</td>
+      <td>7048</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>49100.0</td>
+      <td>CE</td>
+      <td>453.81</td>
+      <td>-52.00</td>
+      <td>263571</td>
+      <td>-3652.0</td>
+      <td>6871</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>49200.0</td>
+      <td>CE</td>
+      <td>462.92</td>
+      <td>25.02</td>
+      <td>319420</td>
+      <td>6420.0</td>
+      <td>9640</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>49300.0</td>
+      <td>CE</td>
+      <td>452.61</td>
+      <td>19.13</td>
+      <td>284354</td>
+      <td>4924.0</td>
+      <td>10291</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>49400.0</td>
+      <td>CE</td>
+      <td>409.34</td>
+      <td>-88.52</td>
+      <td>281579</td>
+      <td>6493.0</td>
+      <td>10407</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>49500.0</td>
+      <td>CE</td>
+      <td>376.48</td>
+      <td>-51.13</td>
+      <td>266656</td>
+      <td>-47488.0</td>
+      <td>44284</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>49600.0</td>
+      <td>CE</td>
+      <td>485.05</td>
+      <td>28.98</td>
+      <td>245736</td>
+      <td>-23350.0</td>
+      <td>31172</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>49700.0</td>
+      <td>CE</td>
+      <td>484.64</td>
+      <td>121.20</td>
+      <td>260289</td>
+      <td>-17202.0</td>
+      <td>22235</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>49800.0</td>
+      <td>CE</td>
+      <td>468.38</td>
+      <td>35.78</td>
+      <td>260874</td>
+      <td>26530.0</td>
+      <td>35354</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>49900.0</td>
+      <td>CE</td>
+      <td>512.11</td>
+      <td>105.88</td>
+      <td>239318</td>
+      <td>29893.0</td>
+      <td>25933</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>50000.0</td>
+      <td>CE</td>
+      <td>460.21</td>
+      <td>36.64</td>
+      <td>211691</td>
+      <td>32533.0</td>
+      <td>26563</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>50100.0</td>
+      <td>CE</td>
+      <td>496.53</td>
+      <td>57.46</td>
+      <td>202128</td>
+      <td>-19507.0</td>
+      <td>25425</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>50200.0</td>
+      <td>CE</td>
+      <td>358.67</td>
+      <td>-45.19</td>
+      <td>207218</td>
+      <td>-12228.0</td>
+      <td>17075</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>50300.0</td>
+      <td>CE</td>
+      <td>491.74</td>
+      <td>120.11</td>
+      <td>212134</td>
+      <td>25668.0</td>
+      <td>31411</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>50400.0</td>
+      <td>CE</td>
+      <td>462.69</td>
+      <td>0.00</td>
+      <td>191549</td>
+      <td>0.0</td>
+      <td>13982</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>48000.0</td>
+      <td>PE</td>
+      <td>508.89</td>
+      <td>47.56</td>
+      <td>186224</td>
+      <td>360.0</td>
+      <td>3677</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>48100.0</td>
+      <td>PE</td>
+      <td>391.32</td>
+      <td>-40.50</td>
+      <td>170703</td>
+      <td>-43209.0</td>
+      <td>38764</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>48200.0</td>
+      <td>PE</td>
+      <td>394.59</td>
+      <td>-63.14</td>
+      <td>212632</td>
+      <td>8316.0</td>
+      <td>12266</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>48300.0</td>
+      <td>PE</td>
+      <td>428.37</td>
+      <td>23.61</td>
+      <td>210819</td>
+      <td>13676.0</td>
+      <td>17328</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>48400.0</td>
+      <td>PE</td>
+      <td>374.47</td>
+      <td>19.32</td>
+      <td>232225</td>
+      <td>-154.0</td>
+      <td>7922</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>48500.0</td>
+      <td>PE</td>
+      <td>400.89</td>
+      <td>-56.02</td>
+      <td>230640</td>
+      <td>-15978.0</td>
+      <td>15566</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>48600.0</td>
+      <td>PE</td>
+      <td>430.34</td>
+      <td>74.04</td>
+      <td>255881</td>
+      <td>-8995.0</td>
+      <td>15729</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>48700.0</td>
+      <td>PE</td>
+      <td>448.64</td>
+      <td>7.29</td>
+      <td>238343</td>
+      <td>-41399.0</td>
+      <td>35047</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>48800.0</td>
+      <td>PE</td>
+      <td>345.89</td>
+      <td>-42.39</td>
+      <td>259252</td>
+      <td>-13297.0</td>
+      <td>14149</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>48900.0</td>
+      <td>PE</td>
+      <td>380.04</td>
+      <td>-54.87</td>
+      <td>269853</td>
+      <td>-16292.0</td>
+      <td>23246</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>49000.0</td>
+      <td>PE</td>
+      <td>416.80</td>
+      <td>19.59</td>
+      <td>271308</td>
+      <td>-5091.0</td>
+      <td>6601</td>
+      <td>Short covering</td>
+    </tr>
+    <tr>
+      <td>49100.0</td>
+      <td>PE</td>
+      <td>469.73</td>
+      <td>40.10</td>
+      <td>288983</td>
+      <td>9091.0</td>
+      <td>13447</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>49200.0</td>
+      <td>PE</td>
+      <td>389.52</td>
+      <td>-55.42</td>
+      <td>281699</td>
+      <td>16409.0</td>
+      <td>24817</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>49300.0</td>
+      <td>PE</td>
+      <td>478.79</td>
+      <td>-133.04</td>
+      <td>233286</td>
+      <td>-15068.0</td>
+      <td>15547</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>49400.0</td>
+      <td>PE</td>
+      <td>679.26</td>
+      <td>-51.13</td>
+      <td>237734</td>
+      <td>27919.0</td>
+      <td>33518</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>49500.0</td>
+      <td>PE</td>
+      <td>818.69</td>
+      <td>106.57</td>
+      <td>194886</td>
+      <td>21836.0</td>
+      <td>24732</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>49600.0</td>
+      <td>PE</td>
+      <td>874.58</td>
+      <td>-1.72</td>
+      <td>147185</td>
+      <td>-11181.0</td>
+      <td>15610</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>49700.0</td>
+      <td>PE</td>
+      <td>893.18</td>
+      <td>-42.57</td>
+      <td>158265</td>
+      <td>16156.0</td>
+      <td>14772</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>49800.0</td>
+      <td>PE</td>
+      <td>1007.14</td>
+      <td>-42.36</td>
+      <td>139378</td>
+      <td>8487.0</td>
+      <td>12173</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>49900.0</td>
+      <td>PE</td>
+      <td>1113.99</td>
+      <td>-97.53</td>
+      <td>139343</td>
+      <td>15431.0</td>
+      <td>21014</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>50000.0</td>
+      <td>PE</td>
+      <td>1277.55</td>
+      <td>18.64</td>
+      <td>118085</td>
+      <td>23774.0</td>
+      <td>21006</td>
+      <td>Long buildup</td>
+    </tr>
+    <tr>
+      <td>50100.0</td>
+      <td>PE</td>
+      <td>1329.55</td>
+      <td>-63.27</td>
+      <td>74495</td>
+      <td>-13071.0</td>
+      <td>18163</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>50200.0</td>
+      <td>PE</td>
+      <td>1412.58</td>
+      <td>-72.25</td>
+      <td>96966</td>
+      <td>21700.0</td>
+      <td>23502</td>
+      <td>Short buildup</td>
+    </tr>
+    <tr>
+      <td>50300.0</td>
+      <td>PE</td>
+      <td>1625.50</td>
+      <td>-25.73</td>
+      <td>76454</td>
+      <td>-10541.0</td>
+      <td>16570</td>
+      <td>Long unwinding</td>
+    </tr>
+    <tr>
+      <td>50400.0</td>
+      <td>PE</td>
+      <td>1648.55</td>
+      <td>0.00</td>
+      <td>78074</td>
+      <td>0.0</td>
+      <td>47940</td>
+      <td>Long buildup</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+  </main>
+</body>
+</html>
